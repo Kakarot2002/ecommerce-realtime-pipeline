@@ -9,6 +9,17 @@ Python Producer → Apache Kafka → PySpark Streaming → Bronze Layer (Parquet
 → Silver Layer (Cleaned) → Gold Layer (Aggregated) → DuckDB → Streamlit Dashboard
 ```
 
+## Dashboard Preview
+
+### KPI Metrics
+![KPI Cards](screenshots/01_kpi_cards.png)
+
+### Revenue by Category & Top Products and Conversion Funnel & Customer Segments
+![Revenue and Products & Funnel and Segments ](screenshots/02_funnel_segments.png)
+
+### Detailed Data Tables
+![Data Tables](screenshots/03_data_tables.png)
+
 ## Tech Stack
 
 | Layer | Technology |
@@ -43,6 +54,7 @@ ecommerce-pipeline/
 │   └── duckdb_warehouse.py      # Gold → DuckDB warehouse
 ├── dashboard/
 │   └── app.py                   # Streamlit dashboard
+├── screenshots/                 # Dashboard previews
 ├── docker-compose.yml           # Kafka + Zookeeper setup
 └── requirements.txt             # Python dependencies
 ```
@@ -57,10 +69,10 @@ ecommerce-pipeline/
 
 ### Installation
 ```bash
-git clone https://github.com/YOUR_USERNAME/ecommerce-realtime-pipeline.git
+git clone https://github.com/Kakarot2002/ecommerce-realtime-pipeline.git
 cd ecommerce-realtime-pipeline
 python -m venv venv
-venv\Scripts\activate        # Windows
+venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
@@ -99,14 +111,6 @@ streamlit run dashboard/app.py
 
 Open `http://localhost:8501` in your browser.
 
-## Dashboard Preview
-
-- **KPI Cards** — Total Revenue, Orders, Customers, Conversion Rate
-- **Revenue by Category** — Bar chart across all product categories
-- **Top Products** — Pie chart of best sellers by revenue
-- **Conversion Funnel** — Click → Cart → Order drop-off
-- **Customer Segments** — VIP / Regular / New / Visitor breakdown
-
 ## Data Pipeline Details
 
 ### Bronze Layer
@@ -123,10 +127,3 @@ Raw events ingested from Kafka as-is into Parquet files every 10 seconds.
 - Top products ranked by revenue
 - Conversion funnel metrics
 - User segmentation by spend
-
-## Certifications
-- Microsoft Certified: Azure Data Engineer Associate
-- AWS Certified Data Engineer Associate
-- Databricks Certified Data Engineer Associate
-- SnowPro Core Certification
-- Microsoft Certified: Power BI Data Analyst Associate
